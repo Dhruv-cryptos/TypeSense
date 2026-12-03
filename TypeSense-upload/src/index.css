@@ -1,0 +1,214 @@
+@import 'tailwindcss';
+
+/* ── Theme tokens ─────────────────────────────────────────────
+   Colors are CSS variables so themes switch without re-rendering,
+   and charts (SVG) can reference them directly via var(--ts-*). */
+:root,
+.theme-dark {
+  --ts-bg: #08090d;
+  --ts-surface: #0d1017;
+  --ts-card: #121620;
+  --ts-card-hover: #161b27;
+  --ts-line: rgba(255, 255, 255, 0.08);
+  --ts-line-strong: rgba(255, 255, 255, 0.14);
+  --ts-fg: #eceef4;
+  --ts-muted: #9aa1b2;
+  --ts-faint: #5d6478;
+  --ts-accent: #8b5cf6;
+  --ts-accent-soft: #a78bfa;
+  --ts-accent-glow: rgba(139, 92, 246, 0.35);
+  --ts-success: #34d399;
+  --ts-error: #fb7185;
+  --ts-warning: #fbbf24;
+  --ts-grid: rgba(255, 255, 255, 0.05);
+  color-scheme: dark;
+}
+
+.theme-midnight {
+  --ts-bg: #000000;
+  --ts-surface: #05060a;
+  --ts-card: #0b0d13;
+  --ts-card-hover: #10131b;
+  --ts-line: rgba(255, 255, 255, 0.07);
+  --ts-line-strong: rgba(255, 255, 255, 0.12);
+  --ts-grid: rgba(255, 255, 255, 0.045);
+}
+
+.theme-light {
+  --ts-bg: #f6f7fb;
+  --ts-surface: #eef0f6;
+  --ts-card: #ffffff;
+  --ts-card-hover: #fafbff;
+  --ts-line: rgba(15, 18, 30, 0.09);
+  --ts-line-strong: rgba(15, 18, 30, 0.16);
+  --ts-fg: #12141c;
+  --ts-muted: #565d70;
+  --ts-faint: #9aa0b0;
+  --ts-accent: #7c3aed;
+  --ts-accent-soft: #6d28d9;
+  --ts-accent-glow: rgba(124, 58, 237, 0.2);
+  --ts-success: #059669;
+  --ts-error: #e11d48;
+  --ts-warning: #d97706;
+  --ts-grid: rgba(15, 18, 30, 0.06);
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-bg: var(--ts-bg);
+  --color-surface: var(--ts-surface);
+  --color-card: var(--ts-card);
+  --color-card-hover: var(--ts-card-hover);
+  --color-line: var(--ts-line);
+  --color-line-strong: var(--ts-line-strong);
+  --color-fg: var(--ts-fg);
+  --color-muted: var(--ts-muted);
+  --color-faint: var(--ts-faint);
+  --color-accent: var(--ts-accent);
+  --color-accent-soft: var(--ts-accent-soft);
+  --color-success: var(--ts-success);
+  --color-error: var(--ts-error);
+  --color-warning: var(--ts-warning);
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+  body {
+    background: var(--ts-bg);
+    color: var(--ts-fg);
+    font-family: var(--font-sans);
+    font-feature-settings: 'cv11', 'ss01', 'ss03';
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  ::selection {
+    background: var(--ts-accent-glow);
+  }
+  :focus-visible {
+    outline: 2px solid var(--ts-accent);
+    outline-offset: 2px;
+    border-radius: 8px;
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--ts-line-strong) transparent;
+  }
+}
+
+@layer components {
+  /* soft ambient light behind the app */
+  .ambient {
+    background:
+      radial-gradient(900px 500px at 15% -10%, color-mix(in srgb, var(--ts-accent) 14%, transparent), transparent 60%),
+      radial-gradient(700px 400px at 100% 0%, color-mix(in srgb, var(--ts-accent-soft) 7%, transparent), transparent 60%);
+  }
+  .card {
+    background: linear-gradient(180deg, color-mix(in srgb, var(--ts-card) 100%, white 1.5%), var(--ts-card));
+    border: 1px solid var(--ts-line);
+    border-radius: 16px;
+    box-shadow:
+      0 1px 0 0 rgba(255, 255, 255, 0.03) inset,
+      0 8px 24px -12px rgba(0, 0, 0, 0.45);
+  }
+  .theme-light .card {
+    box-shadow: 0 1px 2px rgba(15, 18, 30, 0.04), 0 8px 24px -16px rgba(15, 18, 30, 0.18);
+  }
+  .glass {
+    background: color-mix(in srgb, var(--ts-surface) 78%, transparent);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+  }
+  .label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ts-faint);
+  }
+  .kbd {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.5rem;
+    height: 1.375rem;
+    padding: 0 0.375rem;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ts-muted);
+    background: var(--ts-surface);
+    border: 1px solid var(--ts-line-strong);
+    border-bottom-width: 2px;
+    border-radius: 6px;
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* ── Typing surface ─────────────────────────────────────────── */
+.ts-char {
+  transition: color 90ms linear;
+  border-radius: 3px;
+}
+.ts-char[data-s='u'] {
+  color: var(--ts-faint);
+}
+.ts-char[data-s='c'] {
+  color: var(--ts-success);
+}
+.ts-char[data-s='x'] {
+  color: var(--ts-error);
+  background: color-mix(in srgb, var(--ts-error) 14%, transparent);
+}
+.ts-char[data-s='x'][data-space] {
+  text-decoration: underline;
+  text-decoration-color: var(--ts-error);
+  text-underline-offset: 6px;
+}
+.ts-char[data-cur] {
+  position: relative;
+}
+.ts-char[data-cur]::before {
+  content: '';
+  position: absolute;
+  left: -1px;
+  top: 12%;
+  bottom: 12%;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--ts-accent-soft);
+  box-shadow: 0 0 12px var(--ts-accent-glow);
+  animation: ts-caret 1.1s steps(1) infinite;
+}
+.ts-running .ts-char[data-cur]::before {
+  animation: none;
+}
+@keyframes ts-caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* ── Reduced motion ─────────────────────────────────────────── */
+.reduce-motion *,
+.reduce-motion *::before,
+.reduce-motion *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .motion-system *,
+  .motion-system *::before,
+  .motion-system *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
